@@ -1,5 +1,3 @@
-document.getElementById('year').textContent = new Date().getFullYear();
-
 // Clicking the name makes it bounce.
 const nameLink = document.getElementById('name');
 nameLink.addEventListener('click', (e) => {

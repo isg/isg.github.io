@@ -31,7 +31,6 @@
 body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) calc(var(--photo) + var(--band) * 6);
-  grid-template-rows: 1fr auto;
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
@@ -125,17 +124,10 @@ h1 a {
   height: 24px;
 }
 
-footer {
-  padding: 0 var(--gutter) 28px;
-  color: var(--ink-soft);
-  font-size: 0.9375rem;
-}
-
 /* The bands are box-shadow rings, so they stay concentric with the photo's
    corner. They run off the page at the right and bottom. */
 .mural {
   grid-column: 2;
-  grid-row: 1 / 3;
   align-self: end;
   justify-self: end;
   padding: calc(var(--band) * 6) 0 0 calc(var(--band) * 6);
@@ -188,7 +180,7 @@ footer {
 
   body {
     grid-template-columns: min-content minmax(0, 1fr);
-    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-rows: auto auto auto 1fr;
     column-gap: calc(var(--name) * 0.3);
     padding: 48px var(--gutter) 28px;
     font-size: 1.125rem;
@@ -200,8 +192,7 @@ footer {
 
   .role,
   .bio,
-  .contact,
-  footer {
+  .contact {
     grid-column: 1 / -1;
   }
 
@@ -215,10 +206,6 @@ footer {
 
   .contact {
     align-content: start;
-  }
-
-  footer {
-    padding: 40px 0 0;
   }
 
   .mural {
