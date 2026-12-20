@@ -1,161 +1,254 @@
-@font-face {
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 300;
-  src: local("Open Sans Light"), local("OpenSans-Light"),
-    url(fonts/opensans.woff) format("woff");
+/* The greens come from the sweater and mural in portrait.jpg. That photo is cropped a
+   little wider on the left to make up for what the curved corner hides, and its top
+   30px of mural are extended past the original photo. */
+:root {
+  color-scheme: dark;
+
+  --bg: #10282a;
+  --ink: #e9f5ee;
+  --ink-soft: #a3c0b9;
+  --underline: #62cba2;
+  --focus: #d9f2e3;
+  --linkedin: #fff; /* LinkedIn allows only its blue, black or white. */
+
+  /* Bands around the photo, inside to outside. */
+  --band-1: #dcf3e5;
+  --band-2: #a5ddc2;
+  --band-3: #62cba2;
+  --band-4: #2f9a86;
+  --band-5: #1f6c66;
+  --band-6: #184748;
+
+  --gutter: clamp(24px, 5vw, 72px);
+  --photo: clamp(350px, 38.5vw, 658px);
+  --band: clamp(14px, 1.55vw, 28px);
 }
 
-@font-face {
-  font-family: "Open Sans";
-  font-style: normal;
-  font-weight: 400;
-  src: local("Open Sans"), local("OpenSans"),
-    url(fonts/opensansbold.woff) format("woff");
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: #eeeeee url(furley_bg.png) repeat;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--photo) + var(--band) * 6);
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  min-height: 100svh;
   margin: 0;
-  padding: 0;
-  font-family: "Open Sans", Arial;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.1875rem/1.6 Gabarito, "Avenir Next", Avenir, system-ui, sans-serif;
 }
 
 a {
-  color: black;
-  text-decoration: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration-color: currentColor;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5 {
-  color: #22406b;
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 2px;
 }
 
-#header {
-  max-width: 1000px;
-  padding: 0 25px 0 25px;
-  margin: 20px auto 20px auto;
+main {
+  align-self: center;
+  padding: 56px var(--gutter) 40px;
 }
-#header #name a {
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.25rem, 7.6vw, 6.75rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+}
+
+h1 a {
+  display: inline-block;
   text-decoration: none;
-  color: #315890;
-  font-size: 66px;
-  font-weight: 100;
-  margin-bottom: 0px;
-  letter-spacing: -2px;
-  text-shadow: 3px 3px 0 #b9ceec, -1px -1px 0 #b9ceec, 1px -1px 0 #b9ceec,
-    -1px 1px 0 #b9ceec, 1px 1px 0 #b9ceec;
-}
-#header #name a:hover {
-  color: #22406b;
-}
-#header #desc {
-  color: #969696;
-  font-size: 18px;
-  font-weight: 100;
-  padding-left: 2px;
-  line-height: 2em;
-  letter-spacing: -1px;
 }
 
-#links {
-  margin: 0px 0 40px 0;
-  padding: 0 25px 0 25px;
-  border-top: 1px solid #b9ceec;
-  background: #315890;
-  background: -moz-linear-gradient(top, #315890 0%, #22406b 100%);
-  background: -webkit-gradient(
-    linear,
-    left top,
-    left bottom,
-    color-stop(0%, #315890),
-    color-stop(100%, #22406b)
-  );
-  background: -webkit-linear-gradient(top, #315890 0%, #22406b 100%);
-  background: -o-linear-gradient(top, #315890 0%, #22406b 100%);
-  background: -ms-linear-gradient(top, #315890 0%, #22406b 100%);
-  background: linear-gradient(top, #315890 0%, #22406b 100%);
-  -webkit-box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.5);
-  -moz-box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.5);
-  box-shadow: 0px 1px 1px 0px rgba(0, 0, 0, 0.5);
-  height: 44px;
+.role {
+  margin: 20px 0 0;
+  color: var(--ink-soft);
+  font-size: 1.375rem;
+  line-height: 1.35;
 }
-#links ul {
+
+.bio {
+  max-width: 34em;
+  margin-top: 36px;
+}
+
+.bio p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 28px 0 0;
   padding: 0;
-  margin: 11px auto 0px auto;
-  max-width: 1000px;
-  line-height: 150%;
-  font-size: 14px;
   list-style: none;
 }
-#links ul li {
-  float: left;
-  padding: 0;
-  margin-right: 35px;
-  list-style: none;
-}
-#links ul li a {
-  color: #d6d6d6;
-}
-#links ul li a.active {
-  font-weight: bold;
-  color: white;
-}
-#links #header-email {
-  color: white;
-  text-align: right;
-  float: right;
-  margin-right: 0;
-  opacity: 1;
-}
-#links #header-email a {
-  color: inherit;
-}
-#links #header-email img {
-  position: relative;
-  top: -1px;
-  display: inline;
-  vertical-align: middle;
-  margin-left: 20px;
-  margin-right: 5px;
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-weight: 600;
+  text-decoration-color: transparent;
 }
 
-#main {
-  max-width: 1000px;
-  margin: 0 auto;
-  line-height: 150%;
-  color: #606060;
-  font-size: 14px;
-  padding: 0 25px 0 25px;
-  text-align: justify;
+.contact a:hover {
+  text-decoration-color: currentColor;
 }
 
-.img_left {
-  margin: 0 25px 20px 0;
-  float: left;
+.contact .linkedin {
+  fill: var(--linkedin);
 }
 
-#footer {
-  clear: both;
-  margin: 20px auto 30px auto;
-  text-align: center;
-  font-size: 11px;
-  color: #8f8f8f;
-}
-#footer img {
-  margin-bottom: 1em;
+.contact svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
 }
 
-h1.resume {
-  border-bottom: 2px solid #22406b;
-  padding-bottom: 15px;
-  margin-top: 0;
-  margin-bottom: 20px;
+footer {
+  padding: 0 var(--gutter) 28px;
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* The bands are box-shadow rings, so they stay concentric with the photo's
+   corner. They run off the page at the right and bottom. */
+.mural {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: end;
+  justify-self: end;
+  padding: calc(var(--band) * 6) 0 0 calc(var(--band) * 6);
+  overflow: hidden;
+}
+
+.mural img {
+  display: block;
+  width: var(--photo);
+  height: auto;
+  border-top-left-radius: calc(var(--photo) * 0.467);
+  box-shadow:
+    0 0 0 calc(var(--band) * 0.6) var(--band-1),
+    0 0 0 calc(var(--band) * 1.9) var(--band-2),
+    0 0 0 calc(var(--band) * 3.3) var(--band-3),
+    0 0 0 calc(var(--band) * 4.2) var(--band-4),
+    0 0 0 calc(var(--band) * 5.2) var(--band-5),
+    0 0 0 calc(var(--band) * 6) var(--band-6);
+  animation: unfurl 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+@keyframes unfurl {
+  from {
+    box-shadow:
+      0 0 0 0 var(--band-1),
+      0 0 0 0 var(--band-2),
+      0 0 0 0 var(--band-3),
+      0 0 0 0 var(--band-4),
+      0 0 0 0 var(--band-5),
+      0 0 0 0 var(--band-6);
+  }
+}
+
+.bounce {
+  animation: bounce 0.8s;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-30px); }
+  60% { transform: translateY(-15px); }
+}
+
+/* Small screens: one column, with the photo as a small square beside the name. */
+@media (max-width: 900px) {
+  :root {
+    /* Sized so the name, gap and photo together fill a phone's width. */
+    --name: min((100vw - var(--gutter) * 2) / 6.02, 5.5rem);
+  }
+
+  body {
+    grid-template-columns: min-content minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    column-gap: calc(var(--name) * 0.3);
+    padding: 48px var(--gutter) 28px;
+    font-size: 1.125rem;
+  }
+
+  main {
+    display: contents;
+  }
+
+  .role,
+  .bio,
+  .contact,
+  footer {
+    grid-column: 1 / -1;
+  }
+
+  h1 {
+    font-size: var(--name);
+  }
+
+  .role {
+    font-size: 1.125rem;
+  }
+
+  .contact {
+    align-content: start;
+  }
+
+  footer {
+    padding: 40px 0 0;
+  }
+
+  .mural {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: start;
+    /* Runs from the top of the "I" to the bottom of the "g" in the name. These
+       numbers are measured from Gabarito at the h1's line height. */
+    width: calc(var(--name) * 1.801);
+    margin: calc(var(--name) * 0.112) 0 calc(var(--name) * -0.073);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 3px solid var(--band-3);
+    border-radius: 22%;
+  }
+
+  /* Zoom in to head and shoulders. */
+  .mural img {
+    width: 253%;
+    margin: -36% 0 0 -78%;
+    border-radius: 0;
+    box-shadow: none;
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mural img,
+  .bounce {
+    animation: none;
+  }
 }
